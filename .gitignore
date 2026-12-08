@@ -1,0 +1,8 @@
+# Build output
+/target/
+/dist/
+
+# Logs written by the helper program
+log.txt
+log.old.txt
+*.log

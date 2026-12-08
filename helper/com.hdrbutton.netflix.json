@@ -1,0 +1,7 @@
+{
+  "name": "com.hdrbutton.netflix",
+  "description": "HDR button - Netflix helper (switches Windows HDR for the HDR button for Netflix add-on)",
+  "path": "HDRNetflixHost.exe",
+  "type": "stdio",
+  "allowed_origins": ["chrome-extension://mhbbicgnoolbnanliioklclckgpodmbm/"]
+}

@@ -1,0 +1,7 @@
+# Rust's GNU toolchain for Windows currently links some Windows functions wrongly with its
+# bundled linker ("corrupt .drectve" warnings, and programs that fail to start with
+# STATUS_ENTRYPOINT_NOT_FOUND). Rust's own LLVM linker, which comes with every toolchain, gets
+# it right. This only applies to the GNU toolchain; the MSVC toolchain is unaffected.
+[target.x86_64-pc-windows-gnu]
+linker = "rust-lld"
+rustflags = ["-C", "linker-flavor=ld.lld"]

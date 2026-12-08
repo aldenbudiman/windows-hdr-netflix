@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "HDR button for Netflix",
+  "version": "1.0.0",
+  "description": "Turns Windows HDR on for HDR movies watched full screen in the Netflix app, and off otherwise. Works with the HDR button.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA3a+5u9mHrZNspuuaW3tV1XiKBveimlIcEFXGZd8vFPxR8fOKPtaemWFFSpQlx+/Un0dRr4/PeJ4RXSwKbkYIvIxshb2IdpVY5nYNoqsJtdp3ux5gA94pa0m1vF4+kFwpB6OaCCl6XEXyZLSvd/qhYZVa4qDRWVGJAF/0SkEHhpOxk7gxnDenL25PU+SZcQwVlw8FaP06zHEZGSIl0JA5ZBIoTB7IJngjdtppVBA3iMa19zmbakzHFUcobYQ27brIVBitkFeudMP0sRkcLdQJ2+2SVYFLB+dP8/f8+yXGREe+EwUJUm31zrPX5h0ROpZhh9hlb5FELHioVGSb1PZisQIDAQAB",
+  "icons": {
+    "16": "icons/hdr-16.png",
+    "32": "icons/hdr-32.png",
+    "48": "icons/hdr-48.png",
+    "128": "icons/hdr-128.png"
+  },
+  "permissions": ["nativeMessaging", "storage"],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [
+    {
+      "matches": ["https://www.netflix.com/*"],
+      "js": ["netflix-hdr.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": ["https://www.netflix.com/*"],
+      "js": ["bridge.js"],
+      "run_at": "document_start"
+    }
+  ]
+}
